@@ -20,6 +20,16 @@ export const COLORS = {
     error: "#D6453F",            // koyu mercan-kırmızı
     streak: "#FF8042",          // turuncu (mercanın komşusu)
     xp: "#F2B33C",              // bal sarısı
+    // Editorial functional colors — for callouts, pair blocks, tips.
+    // Warm gold — Formal register, traditional, prestige
+    gold: "#B87E1D",
+    goldSoft: "#FCEED2",
+    // Sage green — Informal register, casual, natural
+    sage: "#4F7A4A",
+    sageSoft: "#E4EFDC",
+    // Sky blue — Tips, insights, info
+    sky: "#2C6E9C",
+    skySoft: "#DBEAF3",
   },
   dark: {
     background: "#150C0C",      // sıcak deep maroon-black
@@ -34,6 +44,12 @@ export const COLORS = {
     error: "#FF6B6B",
     streak: "#FF9F5C",
     xp: "#FFD66B",
+    gold: "#E5B966",
+    goldSoft: "#3A2C15",
+    sage: "#8FBF88",
+    sageSoft: "#1F2E1D",
+    sky: "#7CBAE0",
+    skySoft: "#152634",
   },
 } as const;
 
