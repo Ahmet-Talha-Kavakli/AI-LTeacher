@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View, StyleSheet, ActivityIndicator } from "react-native";
+import { View, StyleSheet, ActivityIndicator, Platform } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 
@@ -7,10 +7,23 @@ import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SPACING, RADIUS } from "@/theme";
+import { BilingualHero } from "@/components/ui/bilingual-hero";
+import { SPACING, RADIUS, FONT } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useOnboardingStore } from "@/state/onboarding";
+
+// CEFR level tint palette. Uses Suno's editorial colors so a learner sees
+// their level as a distinct chromatic identity: A1 sage (fresh start),
+// A2 sky (building), B1 gold (real momentum), B2 coral (confident brand
+// accent), C1 gold with a stronger glow (mastery).
+const LEVEL_TINT: Record<string, "sage" | "sky" | "gold" | "accent"> = {
+  A1: "sage",
+  A2: "sky",
+  B1: "gold",
+  B2: "accent",
+  C1: "accent",
+};
 import {
   CEFR_DESCRIPTIONS,
   type AccentCode,
@@ -28,22 +41,12 @@ const DEFAULT_ACCENT: Record<LanguageCode, AccentCode> = {
   de: "de-DE",
 };
 
-// Offline fallback: highest difficulty correctly answered.
-function scoreLocal(answers: { questionId: string; answer: string }[]): CefrLevel {
-  const correct: Record<string, string> = {
-    en_a1_1: "are", en_a2_1: "went", en_b1_1: "had", en_b2_1: "everywhere", en_c1_1: "ease",
-    es_a1_1: "te",  es_a2_1: "fui",  es_b1_1: "tuviera", es_b2_1: "frecuentemente", es_c1_1: "evitar",
-    de_a1_1: "heißt", de_a2_1: "trinkt", de_b1_1: "hätte", de_b2_1: "jedoch", de_c1_1: "diskutieren",
-  };
-  const levels: CefrLevel[] = ["A1", "A2", "B1", "B2", "C1"];
-  let best: CefrLevel = "A1";
-  for (const a of answers) {
-    if (correct[a.questionId] === a.answer) {
-      const id = a.questionId.match(/_(a1|a2|b1|b2|c1)_/i)?.[1]?.toUpperCase() as CefrLevel | undefined;
-      if (id && levels.indexOf(id) > levels.indexOf(best)) best = id;
-    }
-  }
-  return best;
+// Offline fallback: if the server can't score, we default to A1 and let the
+// learner retake later. The old fallback did "highest level with any single
+// correct answer", which promoted random clickers to B1/C1 — so it lied.
+// Better to be honestly conservative when we can't verify.
+function scoreLocal(_answers: { questionId: string; answer: string }[]): CefrLevel {
+  return "A1";
 }
 
 const LANG_DISPLAY: Record<LanguageCode, string> = {
@@ -60,9 +63,11 @@ export default function ResultScreen() {
   const answers = useOnboardingStore((s) => s.answers);
   const language = useOnboardingStore((s) => s.language);
 
+  const setPlacementLevel = useOnboardingStore((s) => s.setPlacementLevel);
   const [level, setLevel] = useState<CefrLevel | null>(null);
   const [rationale, setRationale] = useState<string | null>(null);
   const [usedFallback, setUsedFallback] = useState(false);
+  const [guessedRandomly, setGuessedRandomly] = useState(false);
 
   useEffect(() => {
     if (!session?.user.id || !language || answers.length === 0) return;
@@ -71,14 +76,19 @@ export default function ResultScreen() {
       let resolvedLevel: CefrLevel;
       let resolvedRationale: string | null = null;
       let fallback = false;
+      let randomFlag = false;
       try {
-        const res = await api<PlacementSubmitResponse>("/api/placement/submit", {
-          method: "POST",
-          body: JSON.stringify({ userId: session.user.id, language, answers }),
-        });
+        const res = await api<PlacementSubmitResponse & { flags?: { guessed_randomly?: boolean } }>(
+          "/api/placement/submit",
+          {
+            method: "POST",
+            body: JSON.stringify({ userId: session.user.id, language, answers }),
+          }
+        );
         if (cancelled) return;
         resolvedLevel = res.result.level;
         resolvedRationale = res.result.rationale;
+        randomFlag = res.flags?.guessed_randomly === true;
       } catch (err) {
         if (cancelled) return;
         resolvedLevel = scoreLocal(answers);
@@ -105,8 +115,10 @@ export default function ResultScreen() {
 
       if (cancelled) return;
       setLevel(resolvedLevel);
+      setPlacementLevel(resolvedLevel);
       setRationale(resolvedRationale);
       setUsedFallback(fallback);
+      setGuessedRandomly(randomFlag);
     })();
     return () => {
       cancelled = true;
@@ -125,21 +137,41 @@ export default function ResultScreen() {
   }
 
   const dailyMinutes = level === "A1" ? 10 : 15;
+  const tintKey = LEVEL_TINT[level];
+  const tintColor = theme.colors[tintKey];
+  const tintSoftKey = `${tintKey}Soft` as keyof typeof theme.colors;
+  const tintSoftColor = theme.colors[tintSoftKey] ?? theme.colors.accentSoft;
 
   return (
     <Screen>
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <View style={[styles.badge, { backgroundColor: theme.colors.accent }]}>
-          <Text variant="display" color="white">{level}</Text>
+        <View style={styles.badgeShell}>
+          {/* Outer soft ring for celebratory halo */}
+          <View style={[styles.badgeHalo, { backgroundColor: tintSoftColor }]} />
+          {/* Inner filled badge */}
+          <View style={[styles.badgeCore, { backgroundColor: tintColor }]}>
+            <Text
+              style={{
+                ...FONT.serifHeavy,
+                color: "#FFFFFF",
+                fontSize: level.length === 2 ? 68 : 60,
+                lineHeight: level.length === 2 ? 72 : 64,
+                letterSpacing: -1,
+              }}
+            >
+              {level}
+            </Text>
+          </View>
         </View>
-        <Text variant="title" align="center" style={{ marginTop: SPACING.xl }}>
-          {t("result.yourLevel", { level })}
-        </Text>
-        <Text variant="bodyMedium" color="textSecondary" align="center" style={{ marginTop: SPACING.md, paddingHorizontal: SPACING.md }}>
-          {rationale ?? CEFR_DESCRIPTIONS[level]}
-        </Text>
 
-        <Card variant="accent" style={{ marginTop: SPACING.xl, width: "100%" }}>
+        <BilingualHero
+          targetTitle={`Your level is ${level}`}
+          nativeTitle={`Seviyen ${level}`}
+          subtitle={rationale ?? CEFR_DESCRIPTIONS[level]}
+          marginTop={SPACING.xl}
+        />
+
+        <Card variant="accent" style={{ marginTop: SPACING.md, width: "100%" }}>
           <View style={styles.row}>
             <IconSymbol name="sparkles" size={20} color={theme.colors.accent} />
             <Text variant="callout" style={{ flex: 1 }}>
@@ -151,10 +183,27 @@ export default function ResultScreen() {
               {t("result.offlineNotice")}
             </Text>
           )}
+          {guessedRandomly && (
+            <Text
+              variant="caption"
+              color="textSecondary"
+              style={{ marginTop: SPACING.sm, fontStyle: "italic" }}
+            >
+              Cevaplar rastgele göründüğü için seni A1'den başlatıyoruz. İstediğinde testi yeniden alabilirsin.
+            </Text>
+          )}
         </Card>
       </View>
 
-      <Button label={t("result.startLearning")} onPress={() => router.replace("/(tabs)/learn")} />
+      <Button label={t("result.startLearning")} onPress={() => router.replace("/(onboarding)/package-select")} />
+      {guessedRandomly && (
+        <Button
+          label="Testi tekrar al"
+          variant="secondary"
+          onPress={() => router.replace("/(onboarding)/placement")}
+          style={{ marginTop: SPACING.sm }}
+        />
+      )}
       <Text variant="caption" color="textSecondary" align="center" style={{ marginTop: SPACING.sm }}>
         {t("result.lessonsWait", { langName: language ? LANG_DISPLAY[language] : "" })}
       </Text>
@@ -163,12 +212,37 @@ export default function ResultScreen() {
 }
 
 const styles = StyleSheet.create({
-  badge: {
-    width: 140,
-    height: 140,
-    borderRadius: RADIUS.pill,
+  // Level badge — no image, just a bold typographic chip on a colored halo.
+  // Reads at a glance as an achievement (like a hallmark stamp) instead of
+  // making the learner interpret a garden metaphor.
+  badgeShell: {
+    width: 220,
+    height: 220,
     alignItems: "center",
     justifyContent: "center",
+  },
+  badgeHalo: {
+    position: "absolute",
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    opacity: 0.55,
+  },
+  badgeCore: {
+    width: 152,
+    height: 152,
+    borderRadius: 76,
+    alignItems: "center",
+    justifyContent: "center",
+    ...Platform.select({
+      ios: {
+        shadowColor: "#000",
+        shadowOpacity: 0.15,
+        shadowRadius: 16,
+        shadowOffset: { width: 0, height: 6 },
+      },
+      android: { elevation: 6 },
+    }),
   },
   row: { flexDirection: "row", alignItems: "center", gap: SPACING.md },
 });

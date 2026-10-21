@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
-import { SPACING } from "@/theme";
+import { MascotAvatar } from "@/components/ui/mascot-avatar";
+import { SPACING, FONT } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useSession } from "@/hooks/use-session";
@@ -70,10 +71,18 @@ export default function WelcomeScreen() {
   return (
     <Screen padded>
       <View style={styles.hero}>
-        <View style={[styles.logo, { backgroundColor: theme.colors.accent }]}>
-          <IconSymbol name="quote.bubble.fill" size={56} color="#FFFFFF" />
-        </View>
-        <Text variant="display" align="center" style={{ marginTop: SPACING.xl }}>
+        <MascotAvatar size={160} fallbackIcon="quote.bubble.fill" ring />
+        <Text
+          style={{
+            marginTop: SPACING.xl,
+            ...FONT.serifHeavy,
+            fontSize: 48,
+            lineHeight: 52,
+            color: theme.colors.accent,
+            textAlign: "center",
+            letterSpacing: -1,
+          }}
+        >
           {BRAND.name}
         </Text>
         <Text variant="bodyMedium" color="textSecondary" align="center" style={{ marginTop: SPACING.sm }}>
@@ -103,11 +112,4 @@ export default function WelcomeScreen() {
 
 const styles = StyleSheet.create({
   hero: { flex: 1, justifyContent: "center", alignItems: "center" },
-  logo: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 });

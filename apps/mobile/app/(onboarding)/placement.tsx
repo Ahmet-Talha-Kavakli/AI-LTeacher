@@ -7,7 +7,8 @@ import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SPACING, RADIUS } from "@/theme";
+import { CustomEmoji } from "@/components/ui/custom-emoji";
+import { SPACING, RADIUS, FONT } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { useOnboardingStore } from "@/state/onboarding";
 import type { PlacementQuestion, PlacementAnswer } from "@ailt/shared";
@@ -114,6 +115,10 @@ export default function PlacementScreen() {
   }
 
   const categoryLabel = q.category ? t(`placement.category.${q.category}`, { defaultValue: "" }) : "";
+  const categoryEmoji =
+    q.category === "grammar" ? "📝" :
+    q.category === "vocabulary" ? "📚" :
+    q.category === "context" ? "💬" : null;
 
   return (
     <Screen>
@@ -121,10 +126,13 @@ export default function PlacementScreen() {
         <View style={[styles.progressFill, { backgroundColor: theme.colors.accent, width: `${progress * 100}%` }]} />
       </View>
 
-      <Text variant="caption" color="textSecondary" style={{ marginTop: SPACING.lg }}>
-        {t("placement.questionOf", { i: index + 1, total: questions.length })} · {q.difficulty}
-        {categoryLabel ? ` · ${categoryLabel}` : ""}
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: SPACING.lg }}>
+        {categoryEmoji && <CustomEmoji code={categoryEmoji} size={20} />}
+        <Text variant="caption" color="textSecondary">
+          {t("placement.questionOf", { i: index + 1, total: questions.length })} · {q.difficulty}
+          {categoryLabel ? ` · ${categoryLabel}` : ""}
+        </Text>
+      </View>
       <Text variant="heading" style={{ marginTop: SPACING.sm, marginBottom: SPACING.xl }}>
         {q.prompt}
       </Text>
