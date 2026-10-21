@@ -1,12 +1,14 @@
 # 07 · Quotas + Pricing
 
+> **⚠️ İki-track revizyonu bekliyor.** [[11-Curriculum-Design]] vizyonuyla mevcut quota yapısı iki-track modeliyle uyumlu değil. Aşağıdaki "current" bölümü V0 pre-pivot durumu — Batch F'te (pricing revision batch) yeniden düzenlenecek. Yeni taslak sayaçlar bu dosyanın sonunda.
+
 ## Pricing philosophy
 
 **No feature is unlimited at any tier.** Free is a "taste" (founder's words: *ağıza parmak bal*). Paid tiers are cost-capped so that AI spend stays under ~50% of subscription revenue.
 
 This is the core defense against power-user abuse and runaway costs.
 
-## Tier limits (current)
+## Tier limits (current — pre-pivot)
 
 Defined in [packages/shared/src/quotas.ts](../packages/shared/src/quotas.ts):
 
@@ -106,3 +108,83 @@ Both check happen at the start of `/api/tutor/chat`: cooldown first (cheap DB re
 3. Next API call: `getTier()` returns the new tier → new caps apply immediately
 
 Apple Developer account is the blocker.
+
+---
+
+# İki-track quota taslağı (V1'de revize edilecek)
+
+Mevcut sayaç seti (`voiceSeconds`, `videoSeconds`, `tutorMessages`, `lessonsStartedToday`, `imageGenerations`, `customAvatarGenerations`) iki-track modeliyle uyumlu değil çünkü:
+
+1. **Lesson** kavramı yerini **Unit**'e bıraktı — Hedef ve Akademi'deki üniteler farklı ekonomik davranırlar
+2. **Practice modules** (drill/writing/reading/listening) her biri farklı AI maliyeti yaratır — ayrı sayılmalı
+3. **Concept i18n render** cache miss'te Opus çağrısı yapar — bu maliyet paket tier'ıyla değil, dil çeşitliliğiyle ilgili → user quota değil, system-level cost
+
+## Önerilen yeni sayaç seti
+
+| Sayaç | Reset periyodu | Açıklama |
+|---|---|---|
+| `hedefUnitsPerDay` | daily | Hedef paketlerinden gün başına yeni ünite başlatma |
+| `akademiUnitsPerDay` | daily | Akademi ünitelerinden gün başına yeni ünite başlatma |
+| `quizAttemptsPerDay` | daily | Ünite quiz denemesi — her ünitede geçmek için maksimum tekrar |
+| `voiceMinutesPerDay` | daily | ElevenLabs voice tutor kullanımı (dakika) |
+| `writingReviewsPerWeek` | weekly | AI-graded writing task submission |
+| `readingAssignmentsPerWeek` | weekly | Reading task tamamlama |
+| `listeningPerWeek` | weekly | VOA/podcast dinleme aktiviteleri |
+| `videoSecondsPerDay` | daily | Video avatar süresi (V2+ feature) |
+| `customAvatarGenerationsPerDay` | daily | Meshy custom avatar (Pro-only) |
+
+Reset stratejisi: `consume_quota` RPC'sini `p_period` parametresi (`daily` | `weekly`) alacak şekilde genişlet. `user_quotas` tablosuna `quota_week` kolonu eklenir (`date_trunc('week', now())::date`).
+
+## Taslak tier tabloları — Batch F'te finalize
+
+⚠️ **Aşağıdaki sayılar TBD (to-be-determined)**. Gerçek trafik + AI birim maliyeti kalibrasyonu için placeholder.
+
+| Feature | Free | Plus | Pro |
+|---|---|---|---|
+| Hedef ünitesi/gün | 2 | 8 | 30 |
+| Akademi ünitesi/gün | 1 | 5 | 20 |
+| Quiz denemesi/gün | 10 | 40 | 200 |
+| Sesli tutor (dk/gün) | 5 | 30 | 120 |
+| Yazma değerlendirme/hafta | 0 | 5 | 25 |
+| Okuma görevi/hafta | 2 | 15 | 60 |
+| Dinleme aktivitesi/hafta | 2 | 15 | 60 |
+| Video avatar (sn/gün) | 0 | 300 | 1800 |
+| Özel karakter (gün) | 0 | 0 | 3 |
+
+Tier fiyatlandırması Batch F'te tekrar konuşulur — mevcut $9.99/$19.99 bu yeni sayaç setine göre yeniden değerlendirilir. Yıllık plan indirimi (%30-40) o batch'te eklenir.
+
+## Yeni ekonomik gerçeklik
+
+İki-track modeli AI maliyet yapısını değiştirdi:
+
+**Daha ucuz** (V0'a göre):
+- Unit content **pre-generated + cache**'lenmiş → yeni kullanıcıya sıfır AI maliyeti
+- Quiz soruları statik → sıfır AI maliyeti
+- Drill'ler statik → sıfır AI maliyeti
+
+**Daha pahalı** (V0'a göre):
+- Voice tutor **role-play mode** (Hedef) ve **lesson companion mode** (Akademi) sistem prompt'ı ünite başına özelleştirilir → context window artar, cache hit oranı düşer
+- AI-graded writing → Opus 4.7 üzerinden ~$0.20/değerlendirme (~2500 output token)
+- Concept i18n on-demand render → source language başına ünite başına ~1 kez ($0.10-0.30) — sonra sonsuza dek cache
+
+**Beklenen tipik kullanıcı ekonomileri (Batch F'te ölçülecek)**:
+
+| Tier | Subscription | Tahmini AI cost | Beklenen margin |
+|---|---|---|---|
+| Free | $0 | ~$0.30/ay | viral yatırım |
+| Plus | $9.99 | ~$3-5/ay | ~$5-7 |
+| Pro | $19.99 | ~$10-14/ay | ~$6-10 |
+
+Yıllık plan margin'i ~%20 daha yüksek (customer LTV artıyor, marketing amortize oluyor).
+
+## Onboarding'de "gratis first taste"
+
+Kullanıcı hangi paketi seçerse seçsin, ilk ünite tam açık — ilk ünite bitirilmesi kritik onboarding metriği. Free tier'ın günlük kotası dolsa bile "hoş geldin ünitesi" muaf.
+
+Detay: `user_track_progress.enrolled_at`'ten sonraki ilk ünite `is_welcome_unit = true` işaretlenir. `consume_quota` bu case'i özel handle eder.
+
+## Bağlantılar
+
+- [[02-Database-Schema#user_quotas]] — mevcut schema
+- [[11-Curriculum-Design#hibrit-içerik-stratejisi]] — pre-generation content stratejisi cost savings sebebi
+- [[10-Security]] — payment method + Apple Developer account gereksinimleri
