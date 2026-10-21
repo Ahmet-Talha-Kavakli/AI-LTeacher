@@ -3,6 +3,7 @@ import { ThemeProvider, DarkTheme, DefaultTheme } from "@react-navigation/native
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import * as SplashScreen from "expo-splash-screen";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "react-native-reanimated";
@@ -49,18 +50,22 @@ export default function RootLayout() {
     : { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: COLORS.light.background, card: COLORS.light.background, text: COLORS.light.text, primary: COLORS.light.accent } };
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider value={navTheme}>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(onboarding)" />
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="lesson/[id]" options={{ presentation: "modal" }} />
-          <Stack.Screen name="tutor/voice" options={{ presentation: "fullScreenModal" }} />
-          <Stack.Screen name="tutor/chat" options={{ presentation: "modal" }} />
-          <Stack.Screen name="settings/app-language" options={{ presentation: "modal", title: "" }} />
-        </Stack>
-        <StatusBar style={isDark ? "light" : "dark"} />
-      </ThemeProvider>
-    </QueryClientProvider>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider value={navTheme}>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(onboarding)" />
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="lesson/[id]" options={{ presentation: "modal" }} />
+            <Stack.Screen name="tutor/voice" options={{ presentation: "fullScreenModal" }} />
+            <Stack.Screen name="tutor/chat" options={{ presentation: "modal" }} />
+            <Stack.Screen name="settings/app-language" options={{ presentation: "modal", title: "" }} />
+            <Stack.Screen name="dev/mascot-picker" options={{ presentation: "modal", title: "" }} />
+            <Stack.Screen name="practice/drill" options={{ presentation: "fullScreenModal" }} />
+          </Stack>
+          <StatusBar style={isDark ? "light" : "dark"} />
+        </ThemeProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }
