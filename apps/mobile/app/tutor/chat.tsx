@@ -24,6 +24,7 @@ import { Text } from "@/components/ui/text";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { IconSymbol } from "@/components/ui/icon-symbol";
+import { MascotAvatar } from "@/components/ui/mascot-avatar";
 import { useTheme } from "@/hooks/use-theme";
 import { useSession } from "@/hooks/use-session";
 import { usePrimaryLanguage, type PrimaryLanguage } from "@/hooks/use-primary-language";
@@ -146,7 +147,10 @@ function ChatBody({ session, primary }: { session: Session; primary: PrimaryLang
           <Pressable onPress={() => router.back()} hitSlop={12}>
             <IconSymbol name="chevron.left" size={26} color={theme.colors.accent} />
           </Pressable>
-          <View style={{ flex: 1, marginLeft: SPACING.md }}>
+          <View style={{ marginLeft: SPACING.md }}>
+            <MascotAvatar size={38} fallbackIcon="person.crop.circle.fill" />
+          </View>
+          <View style={{ flex: 1, marginLeft: SPACING.sm }}>
             <Text variant="bodyMedium">{t("chatTutor.headerTitle")}</Text>
             <Text variant="caption" color="textSecondary">
               {langName} · {primary.accent.replace(/^[a-z]+-/, "")} · {primary.level}
@@ -157,9 +161,7 @@ function ChatBody({ session, primary }: { session: Session; primary: PrimaryLang
 
         {messages.length === 0 ? (
           <View style={[styles.empty, { padding: SPACING.xl }]}>
-            <View style={[styles.avatar, { backgroundColor: theme.colors.accent }]}>
-              <IconSymbol name="quote.bubble.fill" size={36} color="#FFFFFF" />
-            </View>
+            <MascotAvatar size={120} fallbackIcon="quote.bubble.fill" ring />
             <Text variant="heading" align="center" style={{ marginTop: SPACING.lg }}>
               {t("chatTutor.welcomeMessage")}
             </Text>
@@ -275,11 +277,20 @@ function extractText(m: UIMessage): string {
 
 function readableError(err: unknown, t: (key: string, opts?: Record<string, unknown>) => string): string {
   if (!err) return "";
-  const msg = (err as Error)?.message ?? String(err);
+  const raw = (err as Error)?.message ?? String(err);
+  const msg = raw.toLowerCase();
   if (msg.includes("402") || msg.includes("quota")) return t("chatTutor.errors.quotaExceeded");
-  if (msg.includes("429")) return t("chatTutor.errors.rateLimit");
+  if (
+    msg.includes("429") ||
+    msg.includes("rate-lim") ||
+    msg.includes("rate lim") ||
+    msg.includes("free tier") ||
+    msg.includes("free-tier")
+  ) {
+    return t("chatTutor.errors.rateLimit");
+  }
   if (msg.includes("401")) return t("chatTutor.errors.sessionExpired");
-  return t("chatTutor.errors.generic", { message: msg.slice(0, 80) });
+  return t("chatTutor.errors.generic", { message: raw.slice(0, 80) });
 }
 
 const center = { flex: 1, justifyContent: "center" as const, alignItems: "center" as const };
