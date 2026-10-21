@@ -10,11 +10,14 @@ const Body = z.object({
   language: LanguageCode,
 });
 
-// Sample 3 questions per band A1–C1 = 15 questions per placement attempt.
+// Sample 4 questions per band A1–C1 = 20 questions per placement attempt.
+// Higher-than-before count so the per-band pass threshold (>=60% correct)
+// is meaningful: with 3 questions a lucky 2/3 = pass. With 4, the learner
+// needs 3/4 which random clicks land 5% of the time (vs 16% for 3).
 // C2 lives in DB for future adaptive use but is excluded from the standard
-// linear quiz (most users aren't C2; if they ace C1 we tag them "C1+").
+// linear quiz.
 const BANDS: CefrLevel[] = ["A1", "A2", "B1", "B2", "C1"];
-const PER_BAND = 3;
+const PER_BAND = 4;
 
 type Row = {
   id: string;
