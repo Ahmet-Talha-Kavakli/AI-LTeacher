@@ -83,13 +83,16 @@
   },
   "learn": {
     "greeting": "Hi 👋",
-    "todayPath": "Today's path",
-    "lessons": {
-      "greetings": { "title": "Greetings & intros", "subtitle": "Unit 1 · 5 exercises" },
-      "numbers": { "title": "Numbers 1-20", "subtitle": "Unit 1 · 4 exercises" },
-      "simpleSentences": { "title": "Simple sentences", "subtitle": "Unit 1 · 6 exercises" },
-      "voiceIntro": { "title": "Voice chat: introductions", "subtitle": "Unit 1 · 1 conversation" }
-    }
+    "units": "Units",
+    "trackHedef": "Focus pack",
+    "trackAkademi": "Academy level",
+    "loadError": "Lessons couldn't load.",
+    "noUnitsYet": "This pack has no units yet.",
+    "unitMeta": "{{min}} min · {{xp}} XP",
+    "quizScoreLabel": "Quiz score: {{pct}}%",
+    "noActivePackTitle": "You haven't picked a pack yet",
+    "noActivePackSubtitle": "Pick a pack to start learning.",
+    "pickAPack": "Go pick a pack"
   },
   "practice": {
     "title": "Practice",
@@ -98,7 +101,7 @@
     "onlineDuelDesc": "5-question quick match · 50 XP",
     "quickOptions": "Quick options",
     "modes": {
-      "vocab": { "title": "Vocabulary drill", "desc": "5 min · 20 XP" },
+      "vocab": { "title": "Vocabulary review", "desc": "10 mixed drills from your completed units" },
       "listen": { "title": "Listening practice", "desc": "5 min · 25 XP" },
       "speak": { "title": "Pronunciation challenge", "desc": "3 min · 30 XP" },
       "story": { "title": "Mini story", "desc": "7 min · 40 XP" }
@@ -119,17 +122,21 @@
   },
   "leaderboard": {
     "title": "Leaderboard",
-    "subtitle": "This week's global ranking · Top 100 + your rank",
-    "youSuffix": " (you)"
+    "subtitle": "All-time global XP ranking. Learn end-to-end, climb higher.",
+    "youSuffix": " (you)",
+    "youLabel": "You",
+    "unrankedHint": "Earn your first XP to enter the board",
+    "empty": "Nobody's on the board yet. Be the first to earn XP."
   },
   "profile": {
     "rankPrefix": "Rank #",
+    "rankUnranked": "Unranked",
     "stats": {
       "xp": "XP",
       "streak": "Streak",
       "trophies": "Trophies"
     },
-    "settingsTitle": "Settings",
+    "settingsTitle": "SETTINGS · AYARLAR",
     "rows": {
       "appLanguage": "App language",
       "languageAndAccent": "Language & accent",
@@ -143,6 +150,9 @@
       "on": "On",
       "system": "System",
       "free": "Free",
+      "essentials": "Essentials",
+      "pro": "Pro",
+      "concierge": "Concierge",
       "automatic": "Automatic"
     },
     "devMode": "Development mode",
@@ -157,7 +167,19 @@
     "title": "AI Tutor",
     "stubBody": "ElevenLabs Conversational AI is coming soon.\nA Pixar-style 3D avatar from Meshy is on the way.",
     "tapToSpeak": "Tap to speak",
-    "finish": "End"
+    "finish": "End",
+    "preparingSession": "Preparing session…",
+    "connecting": "Connecting…",
+    "liveTitle": "Live chat",
+    "remainingHint": "~{{min}} min left today",
+    "scaffoldNote": "Real-time audio streaming coming in V1.1. Session is being recorded, duration tracked.",
+    "ending": "Ending…",
+    "quotaExceeded": "You've used today's voice quota. ({{cap}} sec cap)",
+    "rateLimit": "Too many attempts. Wait a minute.",
+    "startFailed": "Couldn't start the session.",
+    "errorTitle": "Voice session couldn't start",
+    "finishConfirmTitle": "End session?",
+    "finishConfirmBody": "The {{duration}} session will be billed to your quota."
   },
   "chatTutor": {
     "needLanguageTitle": "Finish your language pick first",
@@ -188,5 +210,76 @@
     "moreSoon": "More languages coming soon.",
     "english": "English",
     "turkish": "Türkçe"
+  },
+  "motivation": {
+    "title": "Why are you learning this language?",
+    "subtitle": "We'll suggest a pack that fits — but you can pick any.",
+    "continue": "Continue",
+    "needLanguageFirst": "Pick a language first.",
+    "is":       { "title": "For work",         "subtitle": "Meetings, email, interviews" },
+    "sinav":    { "title": "For an exam",      "subtitle": "TOEFL, IELTS, Cambridge" },
+    "seyahat":  { "title": "For travel",       "subtitle": "Directions, hotel, restaurant" },
+    "yurtdisi": { "title": "To live abroad",   "subtitle": "Moving or working overseas" },
+    "gunluk":   { "title": "Daily talk",       "subtitle": "Friends, social situations" },
+    "medya":    { "title": "Movies & shows",   "subtitle": "Understand content" },
+    "komple":   { "title": "End to end",       "subtitle": "Learn the language fully" }
+  },
+  "packageSelect": {
+    "title": "Pick your pack",
+    "subtitle": "Recommended is on top — but any is fair game.",
+    "continue": "Start with this pack",
+    "recommended": "RECOMMENDED",
+    "trackHedef": "FOCUS",
+    "trackAkademi": "ACADEMY",
+    "weeksLabel": "~{{weeks}} weeks",
+    "hoursLabel": "~{{hours}} hours total",
+    "loadError": "Packs couldn't load.",
+    "needLanguage": "Pick a learning language first."
+  },
+  "unitPlayer": {
+    "loading": "Loading unit…",
+    "loadError": "Couldn't load unit.",
+    "phaseConcept": "Concept",
+    "phaseQuiz": "Check",
+    "phasePractice": "Practice",
+    "rewardHint": "Finish to earn {{xp}} XP",
+    "examplesHeading": "Examples",
+    "examplesHeadingEn": "Examples",
+    "keyTakeaway": "Key takeaway",
+    "practiceComingSoonTitle": "Coming soon",
+    "practiceComingSoonBody": "Drill, reading, and writing players aren't wired up yet. For now, the concept + check quiz get you through the unit.",
+    "audioComingSoon": "Audio playback coming soon",
+    "startQuiz": "Start the check",
+    "quizProgress": "Question {{current}} / {{total}}",
+    "check": "Check",
+    "explanation": "Explanation",
+    "nextQuestion": "Next question",
+    "finishQuiz": "Finish check",
+    "scoreSoFar": "So far: {{correct}}/{{total}} correct",
+    "practiceTitle": "Practice modules",
+    "practiceSubtitle": "Try what you learned. Pick anything.",
+    "finishUnit": "Finish unit",
+    "completeTitle": "Unit complete! 🎉",
+    "tryAgainTitle": "Let's practice a bit more",
+    "completeScore": "Your score {{pct}}% — {{xp}} XP earned.",
+    "scoreLabel": "Score",
+    "nextUnit": "Next unit",
+    "backToLearn": "Back to Learn",
+    "practiceLocked": "Unlocks on {{tier}}",
+    "practiceItemType": {
+      "drill": "Drill",
+      "conversation_role": "Role Play",
+      "reading_task": "Reading Task",
+      "writing_task": "Writing Task",
+      "listening": "Listening"
+    },
+    "practiceItemDesc": {
+      "drill": "Quick production exercises — build sentences, translate.",
+      "conversation_role": "Role-play with the voice tutor.",
+      "reading_task": "Read a short passage, answer comprehension questions.",
+      "writing_task": "Write on a topic; AI grades it.",
+      "listening": "Listen to real-world material and answer questions."
+    }
   }
 }
+

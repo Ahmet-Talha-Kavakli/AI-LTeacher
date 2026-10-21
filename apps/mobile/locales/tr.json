@@ -83,13 +83,16 @@
   },
   "learn": {
     "greeting": "Merhaba 👋",
-    "todayPath": "Bugünün yolu",
-    "lessons": {
-      "greetings": { "title": "Selamlaşma ve tanışma", "subtitle": "Unit 1 · 5 alıştırma" },
-      "numbers": { "title": "Sayılar 1-20", "subtitle": "Unit 1 · 4 alıştırma" },
-      "simpleSentences": { "title": "Basit cümleler", "subtitle": "Unit 1 · 6 alıştırma" },
-      "voiceIntro": { "title": "Sesli sohbet: tanışma", "subtitle": "Unit 1 · 1 sohbet" }
-    }
+    "units": "Üniteler",
+    "trackHedef": "Hedef paketi",
+    "trackAkademi": "Akademi kademesi",
+    "loadError": "Dersler yüklenemedi.",
+    "noUnitsYet": "Bu paketin üniteleri henüz hazır değil.",
+    "unitMeta": "{{min}} dk · {{xp}} XP",
+    "quizScoreLabel": "Test skoru: %{{pct}}",
+    "noActivePackTitle": "Henüz bir paket seçmedin",
+    "noActivePackSubtitle": "Öğrenmeye başlamak için bir paket seç.",
+    "pickAPack": "Paket seçmeye git"
   },
   "practice": {
     "title": "Pratik",
@@ -98,7 +101,7 @@
     "onlineDuelDesc": "5 sorulu hızlı kapışma · 50 XP",
     "quickOptions": "Hızlı seçenekler",
     "modes": {
-      "vocab": { "title": "Kelime Antrenmanı", "desc": "5 dk · 20 XP" },
+      "vocab": { "title": "Kelime Tekrarı", "desc": "Tamamladığın ünitelerden 10 karışık alıştırma" },
       "listen": { "title": "Dinleme Pratiği", "desc": "5 dk · 25 XP" },
       "speak": { "title": "Telaffuz Mücadelesi", "desc": "3 dk · 30 XP" },
       "story": { "title": "Mini Hikaye", "desc": "7 dk · 40 XP" }
@@ -119,17 +122,21 @@
   },
   "leaderboard": {
     "title": "Lider Tablosu",
-    "subtitle": "Bu haftanın global sıralaması · İlk 100 + senin sıran",
-    "youSuffix": " (sen)"
+    "subtitle": "Küresel XP sıralaması. Uçtan uca öğren, tırman.",
+    "youSuffix": " (sen)",
+    "youLabel": "Sen",
+    "unrankedHint": "İlk XP'ni kazan, sıraya gir",
+    "empty": "Henüz sıralamaya kimse girmedi. İlk XP'yi kazanan sen ol."
   },
   "profile": {
     "rankPrefix": "Sıra #",
+    "rankUnranked": "Sıra: yok",
     "stats": {
       "xp": "XP",
       "streak": "Seri",
       "trophies": "Kupa"
     },
-    "settingsTitle": "Ayarlar",
+    "settingsTitle": "AYARLAR · SETTINGS",
     "rows": {
       "appLanguage": "Uygulama dili",
       "languageAndAccent": "Dil ve aksan",
@@ -143,6 +150,9 @@
       "on": "Açık",
       "system": "Sistem",
       "free": "Free",
+      "essentials": "Essentials",
+      "pro": "Pro",
+      "concierge": "Concierge",
       "automatic": "Otomatik"
     },
     "devMode": "Geliştirme modu",
@@ -157,7 +167,19 @@
     "title": "AI Öğretmen",
     "stubBody": "ElevenLabs Conversational AI bağlantısı yakında.\nPixar tarzı 3D avatar Meshy'den gelecek.",
     "tapToSpeak": "Konuşmak için dokun",
-    "finish": "Bitir"
+    "finish": "Bitir",
+    "preparingSession": "Oturum hazırlanıyor…",
+    "connecting": "Bağlanıyor…",
+    "liveTitle": "Canlı sohbet",
+    "remainingHint": "Bugün için ~{{min}} dk kaldı",
+    "scaffoldNote": "Ses akışı entegrasyonu yakında (V1.1). Şu an oturum kaydediliyor, süre ölçülüyor.",
+    "ending": "Bitiriliyor…",
+    "quotaExceeded": "Bugünlük sesli sohbet kotanı doldurdun. ({{cap}} sn kap)",
+    "rateLimit": "Çok sık deniyorsun, bir dakika bekle.",
+    "startFailed": "Oturum başlatılamadı.",
+    "errorTitle": "Sesli sohbet başlatılamadı",
+    "finishConfirmTitle": "Oturumu bitir?",
+    "finishConfirmBody": "{{duration}} süren oturum kotana yazılacak."
   },
   "chatTutor": {
     "needLanguageTitle": "Önce dil seçimini tamamla",
@@ -188,5 +210,76 @@
     "moreSoon": "Daha fazla dil yakında.",
     "english": "English",
     "turkish": "Türkçe"
+  },
+  "motivation": {
+    "title": "Bu dili neden öğreniyorsun?",
+    "subtitle": "Sana en uygun paketi önereceğiz — ama istediğin paketi seçmekte özgürsün.",
+    "continue": "Devam et",
+    "needLanguageFirst": "Önce dil seçmelisin.",
+    "is":       { "title": "İş için",           "subtitle": "Toplantı, e-posta, görüşme" },
+    "sinav":    { "title": "Sınav için",        "subtitle": "TOEFL, IELTS, Cambridge" },
+    "seyahat":  { "title": "Seyahat için",      "subtitle": "Yön, otel, restoran" },
+    "yurtdisi": { "title": "Yurt dışı için",    "subtitle": "Yaşamak veya çalışmak" },
+    "gunluk":   { "title": "Günlük konuşma",    "subtitle": "Arkadaşlarla, sosyal ortamlar" },
+    "medya":    { "title": "Film ve dizi",      "subtitle": "İçerikleri anlamak" },
+    "komple":   { "title": "Baştan sona",       "subtitle": "Dili tam öğrenmek" }
+  },
+  "packageSelect": {
+    "title": "Paketini seç",
+    "subtitle": "Sana önerilen paket üstte — dilediğini seçebilirsin.",
+    "continue": "Bu paketle başla",
+    "recommended": "ÖNERİLEN",
+    "trackHedef": "HEDEF",
+    "trackAkademi": "AKADEMİ",
+    "weeksLabel": "~{{weeks}} hafta",
+    "hoursLabel": "~{{hours}} saat toplam",
+    "loadError": "Paketler yüklenemedi.",
+    "needLanguage": "Önce bir öğrenilecek dil seçmelisin."
+  },
+  "unitPlayer": {
+    "loading": "Ünite yükleniyor…",
+    "loadError": "Ünite yüklenemedi.",
+    "phaseConcept": "Anlatım",
+    "phaseQuiz": "Kontrol",
+    "phasePractice": "Pratik",
+    "rewardHint": "Bitir, {{xp}} XP kazan",
+    "examplesHeading": "Örnekler",
+    "examplesHeadingEn": "Examples",
+    "keyTakeaway": "Öğreneceğin",
+    "practiceComingSoonTitle": "Bu alıştırma yakında",
+    "practiceComingSoonBody": "Drill, okuma ve yazma alıştırma oynatıcıları henüz hazır değil. Şimdilik konsept + kontrol quiz ile ilerleyebilirsin.",
+    "audioComingSoon": "Ses ile dinleme yakında",
+    "startQuiz": "Kontrol testine geç",
+    "quizProgress": "Soru {{current}} / {{total}}",
+    "check": "Kontrol et",
+    "explanation": "Açıklama",
+    "nextQuestion": "Sonraki soru",
+    "finishQuiz": "Testi bitir",
+    "scoreSoFar": "Şu ana kadar: {{correct}}/{{total}} doğru",
+    "practiceTitle": "Pratik alıştırmalar",
+    "practiceSubtitle": "Öğrendiklerini uygula. İstediğini seçebilirsin.",
+    "finishUnit": "Üniteyi bitir",
+    "completeTitle": "Ünite tamamlandı! 🎉",
+    "tryAgainTitle": "Biraz daha çalışalım",
+    "completeScore": "Skorun %{{pct}} — {{xp}} XP kazandın.",
+    "scoreLabel": "Skorun",
+    "nextUnit": "Sonraki üniteye geç",
+    "backToLearn": "Öğren sekmesine dön",
+    "practiceLocked": "{{tier}} paketine geçince açılır",
+    "practiceItemType": {
+      "drill": "Alıştırma",
+      "conversation_role": "Rol Yapma",
+      "reading_task": "Okuma Görevi",
+      "writing_task": "Yazma Görevi",
+      "listening": "Dinleme"
+    },
+    "practiceItemDesc": {
+      "drill": "Hızlı üretim alıştırmaları — cümle kur, çevir.",
+      "conversation_role": "Voice tutor ile rol yaparak konuş.",
+      "reading_task": "Kısa bir metin oku, anlama sorularını yanıtla.",
+      "writing_task": "Konu üzerine yaz, AI değerlendirsin.",
+      "listening": "Gerçek dünya materyalini dinle, anlama sorularını yanıtla."
+    }
   }
 }
+
