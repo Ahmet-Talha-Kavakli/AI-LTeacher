@@ -7,6 +7,7 @@ import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { BilingualHero } from "@/components/ui/bilingual-hero";
 import { SPACING } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { IconSymbol } from "@/components/ui/icon-symbol";
@@ -22,10 +23,12 @@ export default function LanguageScreen() {
 
   return (
     <Screen scroll>
-      <Text variant="title">{t("language.title")}</Text>
-      <Text variant="caption" color="textSecondary" style={{ marginBottom: SPACING.xl }}>
-        {t("language.hint")}
-      </Text>
+      <BilingualHero
+        targetTitle="What do you want to learn?"
+        nativeTitle="Ne öğrenmek istiyorsun?"
+        subtitle={t("language.hint")}
+        emoji="🌍"
+      />
 
       <View style={{ gap: SPACING.md }}>
         {SUPPORTED_LANGUAGES.map((lang) => {
@@ -57,7 +60,10 @@ export default function LanguageScreen() {
           onPress={() => {
             if (!selected) return;
             setLanguage(selected);
-            router.push("/(onboarding)/accent");
+            // Accent picker removed — target language auto-defaults to the
+            // canonical accent (en-US / es-ES / de-DE). Users who want a
+            // specific accent can change it later from Profile → language.
+            router.push("/(onboarding)/motivation");
           }}
         />
       </View>
