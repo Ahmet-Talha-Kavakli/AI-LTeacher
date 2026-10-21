@@ -61,3 +61,10 @@ coverage/
 
 # Vercel
 .vercel/
+
+# AI content drafts — local audit trail, not source of truth
+apps/web/content-drafts/
+apps/web/content-drafts-v2/
+
+# Obsidian personal vault
+.obsidian/
