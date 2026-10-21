@@ -1,0 +1,145 @@
+{
+  "series": "Cambridge English Empower",
+  "publisher": "Cambridge University Press & Assessment",
+  "edition": "2nd",
+  "generatedFor": "Suno curriculum planning",
+  "note": "Contents-level metadata only (unit/lesson titles, grammar & vocabulary labels, functional-language headings). No copyrighted lesson text. Fields marked confidence:'low' could not be verified against the official contents page.",
+  "sources": [
+    "Cambridge official frontmatter PDFs (A1 9781108959681, A2 9781108965262, B2 9781108958080)",
+    "Cambridge teacher demo + Workbook contents (B1)",
+    "Student's/Teacher's Book contents (B1+ 9781108953771 family)",
+    "Issuu executive preview + Workbook contents (C1)"
+  ],
+  "cefrToLevel": {
+    "A1": "Starter",
+    "A2": "Elementary",
+    "B1": "Pre-intermediate",
+    "B1+": "Intermediate",
+    "B2": "Upper-intermediate",
+    "C1": "Advanced"
+  },
+  "levels": [
+    {
+      "id": "a1",
+      "cefr": "A1",
+      "name": "Starter",
+      "unitCount": 12,
+      "lessonPattern": ["A", "B", "C(EverydayEnglish)"],
+      "units": [
+        { "n": 1, "title": "Hello!", "grammar": ["be: I/you/we", "be: he/she/they"], "vocabulary": ["Countries", "Nationalities", "this/these"], "everydayEnglish": "Greeting people; Meeting new people", "writing": "A personal profile" },
+        { "n": 2, "title": "All about me", "grammar": ["be it's/isn't", "possessive adjectives", "plural nouns", "I/you have", "a/an"], "vocabulary": ["common adjectives", "common objects 1", "numbers 1", "in/near"], "everydayEnglish": "Asking for and giving personal information", "writing": "A personal information form" },
+        { "n": 3, "title": "Food and drink", "grammar": ["present simple I/you/we/they", "adverbs of frequency"], "vocabulary": ["food 1", "food 2", "time", "What time/When"], "everydayEnglish": "Ordering and paying in a cafe", "writing": "A text message" },
+        { "n": 4, "title": "My life and my family", "grammar": ["present simple wh- questions", "present simple he/she/it positive"], "vocabulary": ["common verbs", "study", "family and people", "numbers 2", "How old"], "everydayEnglish": "Asking and talking about photos", "writing": "Photo captions" },
+        { "n": 5, "title": "Places", "grammar": ["there is/are positive", "there is/are negative & questions"], "vocabulary": ["places in a town", "a few/a lot of", "hotels"], "everydayEnglish": "Asking and saying where places are", "writing": "About your town (and/but)" },
+        { "n": 6, "title": "Work and routines", "grammar": ["present simple he/she/it negative", "present simple he/she/it questions", "would"], "vocabulary": ["jobs", "work/job", "daily routine", "for/from-to/until"], "everydayEnglish": "Making and accepting offers", "writing": "An email about daily life (because/also)" },
+        { "n": 7, "title": "Shopping and fashion", "grammar": ["this/that/these/those", "possessive 's"], "vocabulary": ["common objects 2", "prices", "clothes", "colours", "dark/light"], "everydayEnglish": "Going shopping (asking for & paying)", "writing": "An email reply to an advertisement" },
+        { "n": 8, "title": "Past events", "grammar": ["past simple be", "past simple positive"], "vocabulary": ["past time expressions", "free time activities"], "everydayEnglish": "Making and responding to suggestions", "writing": "A thank you note" },
+        { "n": 9, "title": "Holidays", "grammar": ["past simple negative", "past simple questions"], "vocabulary": ["transport", "go", "the seasons", "the weather", "like"], "everydayEnglish": "Making and responding to requests", "writing": "An online post about a trip" },
+        { "n": 10, "title": "Here and now", "grammar": ["present continuous positive", "present continuous negative & questions"], "vocabulary": ["the home", "in/on", "place phrases with prepositions"], "everydayEnglish": "Asking for travel information", "writing": "A message asking for information" },
+        { "n": 11, "title": "Achievers", "grammar": ["object pronouns", "can for ability"], "vocabulary": ["life events", "years", "abilities", "(very/quite) well"], "everydayEnglish": "Talking about opinions", "writing": "An email to a friend" },
+        { "n": 12, "title": "Plans", "grammar": ["be going to positive & negative", "be going to questions"], "vocabulary": ["months & future time expressions", "ordinal numbers", "the date", "common verbs & collocations"], "everydayEnglish": "Making and accepting invitations", "writing": "An invitation and a reply" }
+      ]
+    },
+    {
+      "id": "a2",
+      "cefr": "A2",
+      "name": "Elementary",
+      "unitCount": 12,
+      "hasWelcome": true,
+      "lessonPattern": ["A", "B", "C(EverydayEnglish)", "D(Writing)"],
+      "units": [
+        { "n": 1, "title": "People", "grammar": ["be positive & negative", "be questions & short answers"], "vocabulary": ["countries & nationalities", "adjectives"], "everydayEnglish": "Asking for and giving information", "writing": "An online profile", "wordpower": "from" },
+        { "n": 2, "title": "Work and study", "grammar": ["present simple positive & negative", "present simple questions & short answers"], "vocabulary": ["jobs", "studying", "time"], "everydayEnglish": "Asking for things and replying", "writing": "A form", "wordpower": "work" },
+        { "n": 3, "title": "Daily life", "grammar": ["position of adverbs of frequency", "have got"], "vocabulary": ["time expressions", "common verbs", "technology"], "everydayEnglish": "Making arrangements", "writing": "An informal email invitation", "wordpower": "prepositions of time" },
+        { "n": 4, "title": "Food", "grammar": ["countable & uncountable, a/an/some/any", "much/many/a lot of"], "vocabulary": ["food", "cooking"], "everydayEnglish": "Arriving at & ordering a meal in a restaurant", "writing": "A blog post", "wordpower": "like" },
+        { "n": 5, "title": "Places", "grammar": ["there is/are", "possessive pronouns & 's"], "vocabulary": ["places in a city", "furniture"], "everydayEnglish": "Asking for and giving directions", "writing": "A description of your neighbourhood", "wordpower": "prepositions of place" },
+        { "n": 6, "title": "Family", "grammar": ["past simple be", "past simple positive"], "vocabulary": ["family", "years & dates", "irregular verbs"], "everydayEnglish": "Leaving a voicemail; asking for someone on the phone", "writing": "A life story", "wordpower": "go" },
+        { "n": 7, "title": "Trips", "grammar": ["past simple negative & questions", "love/like/hate + -ing"], "vocabulary": ["transport", "transport adjectives"], "everydayEnglish": "Saying excuse me and I'm sorry", "writing": "An email about yourself", "wordpower": "get" },
+        { "n": 8, "title": "Fit and healthy", "grammar": ["can/can't, could/couldn't", "have to/don't have to"], "vocabulary": ["sport & exercise", "parts of the body", "appearance"], "everydayEnglish": "Talking about health & how you feel; expressing sympathy", "writing": "An article", "wordpower": "tell/say" },
+        { "n": 9, "title": "Clothes and shopping", "grammar": ["present continuous", "present simple or present continuous"], "vocabulary": ["shopping", "money & prices", "clothes"], "everydayEnglish": "Shopping for clothes", "writing": "A thank-you email", "wordpower": "time" },
+        { "n": 10, "title": "Communication", "grammar": ["comparative adjectives", "superlative adjectives"], "vocabulary": ["IT collocations", "high numbers"], "everydayEnglish": "Asking for help; checking instructions", "writing": "A post expressing an opinion", "wordpower": "most" },
+        { "n": 11, "title": "Entertainment", "grammar": ["present perfect", "present perfect or past simple"], "vocabulary": ["irregular past participles", "music"], "everydayEnglish": "Asking for and expressing opinions", "writing": "A film review", "wordpower": "multi-word verbs" },
+        { "n": 12, "title": "Travel", "grammar": ["be going to", "should/shouldn't"], "vocabulary": ["geography", "travel collocations"], "everydayEnglish": "Checking in at a hotel; asking for tourist information", "writing": "An email with travel advice", "wordpower": "take" }
+      ]
+    },
+    {
+      "id": "b1",
+      "cefr": "B1",
+      "name": "Pre-intermediate",
+      "unitCount": 12,
+      "lessonPattern": ["A", "B", "C(EverydayEnglish)", "D(Writing)"],
+      "units": [
+        { "n": 1, "title": "Communicating", "grammar": ["question forms", "present simple & present continuous"], "vocabulary": ["common adjectives", "adverbs"], "everydayEnglish": "Greeting people; ending a conversation", "writing": "A personal email" },
+        { "n": 2, "title": "Travel and Tourism", "grammar": ["past simple", "past continuous"], "vocabulary": ["tourism", "travel collocations"], "everydayEnglish": "Asking for information in a public place", "writing": "A blog post (linking words)" },
+        { "n": 3, "title": "Money", "grammar": ["present perfect or past simple", "present perfect with just/already/yet"], "vocabulary": ["make/do/give collocations", "money"], "everydayEnglish": "Talking to people in shops", "writing": "A charity/appeal email" },
+        { "n": 4, "title": "Social Life", "grammar": ["present continuous & going to", "will/won't/shall"], "vocabulary": ["clothes & appearance", "place adjectives"], "everydayEnglish": "Making arrangements", "writing": "Replying to invitations" },
+        { "n": 5, "title": "Work", "grammar": ["must/have to/can", "will & might for predictions"], "vocabulary": ["work", "jobs"], "everydayEnglish": "Offers and suggestions", "writing": "A letter applying for a job" },
+        { "n": 6, "title": "Problems and Advice", "grammar": ["imperative", "should", "to + infinitive"], "vocabulary": ["verbs with dependent prepositions", "-ed/-ing adjectives"], "everydayEnglish": "Asking for and giving advice", "writing": "An advice email (linking words)" },
+        { "n": 7, "title": "Changes", "grammar": ["comparatives & superlatives", "used to"], "vocabulary": ["get collocations", "health collocations"], "everydayEnglish": "Doctors' questions", "writing": "A blog post about personal change" },
+        { "n": 8, "title": "Culture", "grammar": ["the passive (present & past simple)", "present perfect with for/since"], "vocabulary": ["art and music", "common passive verbs"], "everydayEnglish": "Apologies and excuses", "writing": "A book/film review" },
+        { "n": 9, "title": "Achievement", "grammar": ["first conditional", "verb patterns (to-inf / -ing)"], "vocabulary": ["degree subjects", "education collocations"], "everydayEnglish": "Telephoning people", "writing": "A personal/student profile" },
+        { "n": 10, "title": "Values", "grammar": ["second conditional", "quantifiers", "too/not enough"], "vocabulary": ["multi-word verbs", "noun formation"], "everydayEnglish": "Returning goods and making complaints", "writing": "A formal apology/complaint email" },
+        { "n": 11, "title": "Discovery and Invention", "grammar": ["defining relative clauses", "articles"], "vocabulary": ["compound nouns", "adverbials (luck/chance)"], "everydayEnglish": "Asking for and giving directions (in a building)", "writing": "An opinion piece about important inventions" },
+        { "n": 12, "title": "Characters", "grammar": ["past perfect", "reported speech"], "vocabulary": ["animals", "personality adjectives"], "everydayEnglish": "Agreeing and disagreeing", "writing": "A narrative/story" }
+      ]
+    },
+    {
+      "id": "b1plus",
+      "cefr": "B1+",
+      "name": "Intermediate",
+      "unitCount": 10,
+      "lessonPattern": ["A", "B", "C(EverydayEnglish)", "D(Writing)"],
+      "units": [
+        { "n": 1, "title": "Talk", "grammar": ["subject & object questions", "present simple vs present continuous"], "vocabulary": ["communication verbs/nouns", "gradable & extreme adjectives"], "everydayEnglish": "Giving and responding to opinions", "writing": "A guide" },
+        { "n": 2, "title": "Modern Life", "grammar": ["present perfect simple vs past simple", "present perfect continuous"], "vocabulary": ["work and training", "technology"], "everydayEnglish": "Making and responding to suggestions", "writing": "An email giving news" },
+        { "n": 3, "title": "Relationships", "grammar": ["narrative tenses", "used to and usually"], "vocabulary": ["relationships", "family", "multi-word verbs"], "everydayEnglish": "Telling a story; reacting to what people say", "writing": "A biography" },
+        { "n": 4, "title": "Personality", "grammar": ["modals of ability", "articles"], "vocabulary": ["ability", "personality adjectives", "-ed/-ing adjectives"], "everydayEnglish": "Offering and asking for help; question tags", "writing": "An informal online advert" },
+        { "n": 5, "title": "The Natural World", "grammar": ["future forms", "zero and first conditionals"], "vocabulary": ["the natural world/environment", "environmental issues"], "everydayEnglish": "Giving reasons, results and examples", "writing": "A discussion essay" },
+        { "n": 6, "title": "Different Cultures", "grammar": ["modals of obligation", "comparatives and superlatives"], "vocabulary": ["compound nouns", "describing food", "multi-word verbs"], "everydayEnglish": "Asking for and giving recommendations", "writing": "A review" },
+        { "n": 7, "title": "House and Home", "grammar": ["modals of deduction", "quantifiers"], "vocabulary": ["buildings", "verbs + prepositions", "describing towns and cities"], "everydayEnglish": "Making offers and asking for permission", "writing": "An informative note" },
+        { "n": 8, "title": "Information", "grammar": ["reported speech", "verb patterns with reporting verbs"], "vocabulary": ["news and the media", "shopping"], "everydayEnglish": "Generalizing and being vague", "writing": "A summary / email" },
+        { "n": 9, "title": "Entertainment", "grammar": ["the passive", "defining & non-defining relative clauses"], "vocabulary": ["cinema and television", "music", "word-building (nouns)"], "everydayEnglish": "Recommending and responding to recommendations", "writing": "An article" },
+        { "n": 10, "title": "Opportunities", "grammar": ["second conditional", "third conditional"], "vocabulary": ["sport", "adjectives + prepositions", "do/make/take expressions"], "everydayEnglish": "Talking about problems and reassuring someone", "writing": "An email giving advice" }
+      ]
+    },
+    {
+      "id": "b2",
+      "cefr": "B2",
+      "name": "Upper-intermediate",
+      "unitCount": 10,
+      "lessonPattern": ["A", "B", "C(EverydayEnglish)", "D(Writing)"],
+      "units": [
+        { "n": 1, "title": "Outstanding people", "grammar": ["review of tenses", "questions"], "vocabulary": ["character adjectives", "trying and succeeding"], "everydayEnglish": "Breaking off a conversation; explaining and checking understanding", "writing": "An article", "wordpower": "make" },
+        { "n": 2, "title": "Survival", "grammar": ["narrative tenses", "future time clauses and conditionals"], "vocabulary": ["expressions with get", "animals and the environment"], "everydayEnglish": "Agreeing using question tags; giving compliments and responding", "writing": "Guidelines in a leaflet", "wordpower": "face" },
+        { "n": 3, "title": "Talent", "grammar": ["multi-word verbs", "present perfect and present perfect continuous"], "vocabulary": ["ability and achievement", "sport"], "everydayEnglish": "Keeping to the topic; making careful suggestions", "writing": "A description of data", "wordpower": "up" },
+        { "n": 4, "title": "Life lessons", "grammar": ["used to and would", "obligation and permission"], "vocabulary": ["cause and result", "talking about difficulty"], "everydayEnglish": "Describing photos; expressing careful disagreement", "writing": "An email to apply for work", "wordpower": "as" },
+        { "n": 5, "title": "Chance", "grammar": ["future probability", "future perfect and future continuous"], "vocabulary": ["adjectives describing attitude", "the natural world"], "everydayEnglish": "Responding to an idea; discussing advantages and disadvantages", "writing": "An argument for and against an idea", "wordpower": "side" },
+        { "n": 6, "title": "Around the globe", "grammar": ["infinitives and -ing forms", "the passive"], "vocabulary": ["travel and tourism", "describing changes"], "everydayEnglish": "Introducing requests; showing you are grateful", "writing": "A travel blog", "wordpower": "out" },
+        { "n": 7, "title": "City living", "grammar": ["too/enough; so/such", "causative have/get"], "vocabulary": ["describing life in cities", "film and TV; houses"], "everydayEnglish": "Imagining how things could be; using vague language", "writing": "An email to complain", "wordpower": "down" },
+        { "n": 8, "title": "Dilemmas", "grammar": ["first and second conditionals", "third conditional; should have + past participle"], "vocabulary": ["money and finance", "crime"], "everydayEnglish": "Being encouraging; showing you have things in common", "writing": "A review", "wordpower": "take" },
+        { "n": 9, "title": "Discoveries", "grammar": ["relative clauses", "reported speech; reporting verbs"], "vocabulary": ["health", "verbs describing thought and knowledge"], "everydayEnglish": "Expressing uncertainty; clarifying a misunderstanding", "writing": "An essay expressing a point of view", "wordpower": "come" },
+        { "n": 10, "title": "Possibilities", "grammar": ["past modals of deduction", "wishes and regrets"], "vocabulary": ["adjectives with prefixes", "verbs of effort"], "everydayEnglish": "Describing how you felt; interrupting and announcing news", "writing": "A narrative", "wordpower": "way" }
+      ]
+    },
+    {
+      "id": "c1",
+      "cefr": "C1",
+      "name": "Advanced",
+      "unitCount": 10,
+      "lessonPattern": ["A", "B", "C(UsefulLanguage)", "D(Writing)"],
+      "confidenceNote": "Some Lesson C/D titles could not be verified against the official contents page; flagged per unit.",
+      "units": [
+        { "n": 1, "title": "Language", "grammar": ["adverbs and adverbial phrases", "the perfect aspect"], "vocabulary": ["language learning", "noun forms", "describing changes"], "everydayEnglish": "Expressing yourself in an inexact/vague way", "writing": "A comment on a blog (expressing opinions)", "wordpower": "idioms - body parts" },
+        { "n": 2, "title": "Going to extremes", "grammar": ["comparison", "intentions and arrangements"], "vocabulary": ["multi-word verbs - social interaction", "verbs of movement"], "everydayEnglish": "Giving advice", "writing": "Integrated skills (R+W)" },
+        { "n": 3, "title": "Travel and adventure", "grammar": ["inversion", "future in the past; narrative tenses"], "vocabulary": ["wealth and poverty"], "everydayEnglish": "Negotiating", "writing": "Integrated skills (R+W)", "confidence": "low" },
+        { "n": 4, "title": "Consciousness", "grammar": ["noun phrases", "have/get causatives"], "vocabulary": ["instinct and reason", "memory"], "everydayEnglish": "Being tactful in formal discussions", "writing": "Integrated skills (R+W)" },
+        { "n": 5, "title": "Fairness", "grammar": ["relative clauses", "willingness, obligation and necessity"], "vocabulary": ["crime and justice", "employment"], "everydayEnglish": "Recalling and speculating", "writing": "An application essay (linking - addition & reinforcement)" },
+        { "n": 6, "title": "Perspectives", "grammar": ["simple and continuous verbs", "participle clauses"], "vocabulary": ["adjectives describing images", "emotions"], "everydayEnglish": "Organising a presentation", "writing": "An email (application)" },
+        { "n": 7, "title": "Connections", "grammar": ["speculation and deduction", "cleft sentences"], "vocabulary": ["compound adjectives", "nouns with suffixes; society and relationships"], "everydayEnglish": "Functional lesson (unconfirmed)", "writing": "Integrated skills (R+W)", "confidence": "low" },
+        { "n": 8, "title": "Body and health", "titleVariant": "Ageing and health", "grammar": ["gerunds and infinitives"], "vocabulary": ["sleep"], "everydayEnglish": "Negotiating the price of a product or service", "writing": "Promotional material (persuasive language)", "confidence": "low" },
+        { "n": 9, "title": "Cities", "grammar": ["reflexive and reciprocal pronouns", "ellipsis and substitution"], "vocabulary": ["verbs with re-", "describing buildings"], "everydayEnglish": "Dealing with conflict", "writing": "A discussion essay (linking - reason & result)" },
+        { "n": 10, "title": "Occasions", "grammar": ["regret and criticism structures", "passive reporting verbs"], "vocabulary": ["communication verbs", "superstitions, customs and beliefs"], "everydayEnglish": "Functional lesson (unconfirmed)", "writing": "Integrated skills (R+W)", "confidence": "low" }
+      ]
+    }
+  ]
+}
