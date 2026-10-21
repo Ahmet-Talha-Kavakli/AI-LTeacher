@@ -1,29 +1,32 @@
 import { gateway } from "@ai-sdk/gateway";
+import { anthropic } from "@ai-sdk/anthropic";
+import { openai } from "@ai-sdk/openai";
 
-// All AI traffic flows through Vercel AI Gateway. Benefits:
-//  - one place to track cost per feature (dashboard at vercel.com/.../ai-gateway)
-//  - retry / fallback / load-balancing if a provider degrades
-//  - swap models with a single string change (no redeploy of code logic)
-//  - Anthropic prompt-cache + OpenAI cache pass through unchanged
+// AI provider routing.
 //
-// Auth: the SDK reads AI_GATEWAY_API_KEY from env automatically.
-// Direct provider keys (OPENAI_API_KEY / ANTHROPIC_API_KEY) are kept in
-// .env.local as a safety net only — code below does NOT use them.
+// TUTOR runs DIRECT on OpenAI (bypassing the Vercel AI Gateway) because the
+// gateway's free tier rate-limits sustained user traffic. Same model, same
+// pricing — we just skip the gateway hop.
+//
+// LIGHT runs DIRECT on Anthropic (Haiku 4.5) because it produces structured
+// output for grading and rationale generation; the volume is low enough that
+// the cost differential vs gpt-4o-mini is negligible.
+//
+// CONTENT stays on the gateway because it is dev-only + batch-mode where
+// the gateway's retry/fallback is more valuable than latency.
 
-// TUTOR: primary chat tutor. gpt-4o-mini is ~20x cheaper than Sonnet,
-// great enough for conversational tutoring. OpenAI prompt-caching kicks
-// in automatically when system prompts exceed ~1024 tokens.
-export const TUTOR_MODEL = gateway("openai/gpt-4o-mini");
+// TUTOR: primary chat tutor. gpt-4o-mini is ~20x cheaper than Sonnet and
+// plenty for conversational tutoring. OpenAI prompt-caching kicks in for
+// system prompts >1024 tokens (ours is comfortably over that).
+export const TUTOR_MODEL = openai("gpt-4o-mini");
 
-// LIGHT: fast & cheap structured work. Placement scoring, open-ended
-// grading, short corrections. Haiku 4.5 supports JSON-schema output and
-// Anthropic prompt caching (90% off cache hits) for stable system prompts.
-export const LIGHT_MODEL = gateway("anthropic/claude-haiku-4.5");
+// LIGHT: fast & cheap structured work. Claude Haiku 4.5 supports strict
+// JSON-schema output, which we rely on for placement rationale.
+export const LIGHT_MODEL = anthropic("claude-haiku-4-5");
 
 // CONTENT: dev-only — lesson-content generation seed scripts. Runs once,
 // output is persisted to Supabase. User traffic NEVER hits this model.
-// If you find yourself calling this from a user-facing route, stop and
-// move that workload to LIGHT_MODEL.
+// Kept on the gateway because batch scripts benefit from its retry logic.
 export const CONTENT_MODEL = gateway("anthropic/claude-opus-4.7");
 
 // Back-compat alias — old code path. Prefer LIGHT_MODEL going forward.
@@ -32,8 +35,8 @@ export const GRADING_MODEL = LIGHT_MODEL;
 /**
  * Cacheable Anthropic system message. Wrap any long stable system text in
  * this — the next call within 5 min reads 90% off the cost. Pass the result
- * as the first entry of `messages`. Works identically when called via the
- * gateway — providerOptions are forwarded to Anthropic.
+ * as the first entry of `messages`. Works identically whether the model was
+ * created via anthropic() direct or gateway() — providerOptions forward.
  */
 export function cachedSystemMessage(text: string) {
   return {
