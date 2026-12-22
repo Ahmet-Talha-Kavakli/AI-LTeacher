@@ -54,7 +54,9 @@
       "expo-asset",
       "expo-localization",
       "expo-apple-authentication",
-      "react-native-bottom-tabs"
+      "react-native-bottom-tabs",
+      "@livekit/react-native-expo-plugin",
+      "@config-plugins/react-native-webrtc"
     ],
     "experiments": {
       "typedRoutes": true,
