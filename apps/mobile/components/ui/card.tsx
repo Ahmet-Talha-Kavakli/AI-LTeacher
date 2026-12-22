@@ -22,10 +22,9 @@ export function Card({ onPress, variant = "surface", style, children, ...rest }:
   // Material variant uses a real UIVisualEffectView on iOS (via expo-blur).
   // Falls back to translucent colour on Android.
   if (variant === "material" && Platform.OS === "ios") {
-    const Wrapper = onPress ? Animated.View : View;
     const Inner = onPress ? Pressable : View;
     return (
-      <Wrapper style={onPress ? { transform: [{ scale }] } : undefined}>
+      <Animated.View style={onPress ? { transform: [{ scale }] } : undefined}>
         <Inner
           onPress={onPress}
           onPressIn={onPress ? () => { hapticSelection(); onPressIn(); } : undefined}
@@ -41,7 +40,7 @@ export function Card({ onPress, variant = "surface", style, children, ...rest }:
             {children}
           </View>
         </Inner>
-      </Wrapper>
+      </Animated.View>
     );
   }
 
