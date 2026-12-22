@@ -31,10 +31,9 @@ import { usePrimaryLanguage, type PrimaryLanguage } from "@/hooks/use-primary-la
 import { useQuotaStatus } from "@/hooks/use-quota-status";
 import { CooldownCard } from "@/components/cooldown-card";
 import { supabase } from "@/lib/supabase";
+import { API_BASE_URL } from "@/lib/api";
 import { SPACING, RADIUS, TEXT } from "@/theme";
 import { LANGUAGES } from "@ailt/shared";
-
-const API_BASE = process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:3000";
 
 export default function TutorChatScreen() {
   const theme = useTheme();
@@ -83,7 +82,7 @@ function ChatBody({ session, primary }: { session: Session; primary: PrimaryLang
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
-        api: `${API_BASE}/api/tutor/chat`,
+        api: `${API_BASE_URL}/api/tutor/chat`,
         fetch: expoFetch as unknown as typeof fetch,
         prepareSendMessagesRequest: async ({ messages, body }) => {
           const { data } = await supabase.auth.getSession();

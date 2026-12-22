@@ -1,7 +1,14 @@
 import { router } from "expo-router";
 import { supabase } from "./supabase";
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:3000";
+function resolveBaseUrl(): string {
+  const url = process.env.EXPO_PUBLIC_API_BASE_URL;
+  if (url) return url;
+  if (__DEV__) return "http://localhost:3000";
+  throw new Error("EXPO_PUBLIC_API_BASE_URL is not set");
+}
+
+export const API_BASE_URL = resolveBaseUrl();
 
 async function getAccessToken(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
@@ -42,7 +49,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(`${BASE_URL}${path}`, { ...init, headers });
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
 
   if (res.status === 401) {
     // Token references a user the server no longer recognizes
