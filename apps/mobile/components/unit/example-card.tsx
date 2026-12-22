@@ -12,13 +12,13 @@ import type { Example } from "./types";
 export function ExampleCard({
   example,
   theme,
-  sourceLang: _sourceLang,
+  sourceLang,
 }: {
   example: Example;
   theme: ReturnType<typeof useTheme>;
   sourceLang: string;
 }) {
-  const translation = example.translation_i18n?.tr;
+  const translation = example.translation_i18n?.[sourceLang];
   const hasTranslation = !!translation && translation.trim() !== example.target.trim();
 
   const isSpeakerA = example.speaker === "A";
