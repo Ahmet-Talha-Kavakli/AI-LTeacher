@@ -83,25 +83,19 @@ function normalizeSection(s: Section): SectionV2 {
 
 // Bilingual title helper — returns { target, native } where:
 //   - target is the language being LEARNED (always English in V1) — always big
-//   - native is the learner's mother tongue — always small, above, sage green
-//
-// The learner's native language is HARDCODED to Turkish for the Turkey market.
-// This is independent of UI locale: even if the app UI is in English (e.g.
-// device locale is en-US), the small Turkish label is still shown, because
-// our users are Turkish learners of English regardless of their device setting.
-// TODO: read profiles.native_language when multi-market support ships.
+//   - native is the learner's source language — always small, above, sage green;
+//     null when source == target or the two strings are identical
 function bilingual(
   i18n: Record<string, string> | undefined,
   fallback: string | undefined,
-  _sourceLang: string,
+  sourceLang: string,
   targetLang: string = "en"
 ): { target: string; native: string | null } {
-  const NATIVE_LANG = "tr"; // Turkey market default
   if (i18n && i18n[targetLang]) {
-    const native = i18n[NATIVE_LANG] ?? null;
-    const cleanNative =
-      native && native.trim() !== i18n[targetLang].trim() ? native : null;
-    return { target: i18n[targetLang], native: cleanNative };
+    const target = i18n[targetLang];
+    const native = sourceLang !== targetLang ? (i18n[sourceLang] ?? null) : null;
+    const cleanNative = native && native.trim() !== target.trim() ? native : null;
+    return { target, native: cleanNative };
   }
   if (fallback) return { target: fallback, native: null };
   return { target: "", native: null };
