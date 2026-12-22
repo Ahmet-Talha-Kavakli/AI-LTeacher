@@ -161,7 +161,6 @@
   },
   "voiceTutor": {
     "title": "AI Tutor",
-    "tapToSpeak": "Tap to speak",
     "finish": "End",
     "preparingSession": "Preparing session…",
     "connecting": "Connecting…",

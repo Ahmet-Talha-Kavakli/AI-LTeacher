@@ -161,7 +161,6 @@
   },
   "voiceTutor": {
     "title": "AI Öğretmen",
-    "tapToSpeak": "Konuşmak için dokun",
     "finish": "Bitir",
     "preparingSession": "Oturum hazırlanıyor…",
     "connecting": "Bağlanıyor…",

@@ -221,7 +221,7 @@ function VoiceSession() {
             marginTop: SPACING.xl,
           }}
         >
-          CANLI SOHBET
+          {t("voiceTutor.title")}
         </Text>
         <Text
           style={{
