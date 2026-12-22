@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { View, StyleSheet, ActivityIndicator, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { ConversationProvider, useConversation } from "@elevenlabs/react-native";
 
 import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
@@ -14,20 +15,17 @@ import { api, ApiError } from "@/lib/api";
 import { usePrimaryLanguage } from "@/hooks/use-primary-language";
 import { useSession } from "@/hooks/use-session";
 
-// Voice session lifecycle (Batch D scaffolding):
+// Voice session lifecycle:
 //
-//   1. Fetch signed URL from /api/tutor/voice-token (backend gates quota,
-//      returns ElevenLabs signed conversation URL + agent_id).
-//   2. Show a "connecting" state, then a live "listening" state with a
-//      duration timer.
-//   3. TODO (V1.1): connect to ElevenLabs Conversational SDK using the
-//      signed URL. That requires installing @elevenlabs/react-native and
-//      rebuilding the dev-client (native module). For now we simulate the
-//      session so backend + UI + timer + voice-end reporting work.
-//   4. On Finish: report duration to /api/tutor/voice-end so it's billed.
+//   1. POST /api/tutor/voice-token — backend gates quota and mints a
+//      short-lived ElevenLabs conversation token (the API key never ships).
+//   2. startSession() opens the WebRTC conversation; onConnect flips the
+//      screen to "live" and starts the duration timer.
+//   3. Finish (or an agent/transport drop) → endSession(), then
+//      POST /api/tutor/voice-end so the elapsed seconds are billed.
 
 type VoiceTokenResponse = {
-  signedUrl: string;
+  conversationToken: string;
   expiresAt: string;
   agentId: string;
   remainingSeconds: number;
@@ -42,22 +40,56 @@ function formatDuration(sec: number): string {
 }
 
 export default function VoiceTutorScreen() {
+  return (
+    <ConversationProvider>
+      <VoiceSession />
+    </ConversationProvider>
+  );
+}
+
+function VoiceSession() {
   const router = useRouter();
   const theme = useTheme();
   const { t } = useTranslation();
   const session = useSession();
   const primary = usePrimaryLanguage(session?.user.id);
+  const userId = session?.user.id;
 
   const [phase, setPhase] = useState<Phase>("loading");
   const [error, setError] = useState<string | null>(null);
   const [remainingSec, setRemainingSec] = useState<number | null>(null);
   const [durationSec, setDurationSec] = useState(0);
-  const agentIdRef = useRef<string | null>(null);
+  const phaseRef = useRef<Phase>("loading");
   const startedAtRef = useRef<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Fetch signed URL on mount
-  const userId = session?.user.id;
+  function transition(next: Phase) {
+    phaseRef.current = next;
+    setPhase(next);
+  }
+
+  function elapsedSeconds(): number {
+    return startedAtRef.current ? Math.floor((Date.now() - startedAtRef.current) / 1000) : 0;
+  }
+
+  const conversation = useConversation({
+    onConnect: () => {
+      startedAtRef.current = Date.now();
+      transition("live");
+      timerRef.current = setInterval(() => setDurationSec(elapsedSeconds()), 1000);
+    },
+    onDisconnect: (details) => {
+      // Agent hang-up or transport drop mid-session: bill what ran and leave.
+      if (phaseRef.current === "live" && details.reason !== "user") void finishSession();
+    },
+    onError: (message) => {
+      if (phaseRef.current === "ending") return;
+      transition("error");
+      setError(message);
+    },
+  });
+
+  // Fetch a conversation token, then open the session.
   useEffect(() => {
     if (!primary || !userId) return;
     let cancelled = false;
@@ -73,24 +105,12 @@ export default function VoiceTutorScreen() {
           }),
         });
         if (cancelled) return;
-        agentIdRef.current = res.agentId;
         setRemainingSec(res.remainingSeconds);
-        setPhase("connecting");
-        // Simulate connection setup — real SDK would open WebSocket here
-        setTimeout(() => {
-          if (cancelled) return;
-          setPhase("live");
-          startedAtRef.current = Date.now();
-          timerRef.current = setInterval(() => {
-            if (startedAtRef.current) {
-              const elapsed = Math.floor((Date.now() - startedAtRef.current) / 1000);
-              setDurationSec(elapsed);
-            }
-          }, 1000);
-        }, 800);
+        transition("connecting");
+        conversation.startSession({ conversationToken: res.conversationToken, userId });
       } catch (err) {
         if (cancelled) return;
-        setPhase("error");
+        transition("error");
         if (err instanceof ApiError) {
           const body = err.body as { error?: string; cap?: number } | null;
           if (err.status === 402) {
@@ -109,15 +129,31 @@ export default function VoiceTutorScreen() {
       cancelled = true;
       if (timerRef.current) clearInterval(timerRef.current);
     };
+    // conversation is intentionally not a dependency: its identity changes on
+    // every status update and re-running this effect would mint a new token.
   }, [primary, userId, t]);
 
-  async function endSession() {
+  // Leaving the screen by any route (Cancel, swipe-down) must close the call.
+  useEffect(() => {
+    return () => {
+      try {
+        conversation.endSession();
+      } catch {
+        // already closed
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function finishSession() {
     if (timerRef.current) clearInterval(timerRef.current);
-    setPhase("ending");
+    const billedSeconds = elapsedSeconds();
+    transition("ending");
+    conversation.endSession();
     try {
       await api("/api/tutor/voice-end", {
         method: "POST",
-        body: JSON.stringify({ durationSeconds: durationSec, mode: "voice" }),
+        body: JSON.stringify({ durationSeconds: billedSeconds, mode: "voice" }),
       });
     } catch (err) {
       console.warn("voice-end failed", err);
@@ -132,11 +168,11 @@ export default function VoiceTutorScreen() {
         t("voiceTutor.finishConfirmBody", { duration: formatDuration(durationSec) }),
         [
           { text: t("common.cancel"), style: "cancel" },
-          { text: t("voiceTutor.finish"), style: "destructive", onPress: endSession },
+          { text: t("voiceTutor.finish"), style: "destructive", onPress: () => void finishSession() },
         ]
       );
     } else {
-      void endSession();
+      void finishSession();
     }
   }
 
@@ -214,14 +250,6 @@ export default function VoiceTutorScreen() {
             {t("voiceTutor.remainingHint", { min: Math.floor(remainingSec / 60) })}
           </Text>
         )}
-        <Text
-          variant="caption"
-          color="textSecondary"
-          align="center"
-          style={{ marginTop: SPACING.lg, paddingHorizontal: SPACING.xl }}
-        >
-          {t("voiceTutor.scaffoldNote")}
-        </Text>
       </View>
 
       <Button
