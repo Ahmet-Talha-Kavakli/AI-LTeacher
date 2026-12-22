@@ -12,7 +12,6 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
 import * as Haptics from "expo-haptics";
-import { useAudioPlayer } from "expo-audio";
 
 import { Screen } from "@/components/ui/screen";
 import { Text } from "@/components/ui/text";
@@ -25,7 +24,6 @@ import { SPACING, RADIUS, FONT } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { api } from "@/lib/api";
 import type {
-  Example,
   ConceptBlock,
   CalloutBlock,
   PullQuoteBlock,
@@ -41,6 +39,8 @@ import type {
 import { normalizeSection, bilingual, localized, iconForSection } from "@/components/unit/helpers";
 import { RichText } from "@/components/unit/rich-text";
 import { ProgressBar } from "@/components/unit/progress-bar";
+import { ExampleCard } from "@/components/unit/example-card";
+import { MetaChip } from "@/components/unit/meta-chip";
 
 // ---------------- Screen ----------------
 
@@ -781,240 +781,6 @@ function PairCard({
   );
 }
 
-// ---------------- ExampleCard ----------------
-
-function ExampleCard({
-  example,
-  theme,
-  sourceLang: _sourceLang,
-}: {
-  example: Example;
-  theme: ReturnType<typeof useTheme>;
-  sourceLang: string;
-}) {
-  const translation = example.translation_i18n?.tr;
-  const hasTranslation = !!translation && translation.trim() !== example.target.trim();
-
-  const isSpeakerA = example.speaker === "A";
-  const isSpeakerB = example.speaker === "B";
-  const isConversation = isSpeakerA || isSpeakerB;
-
-  const bubbleColor = isSpeakerB ? theme.colors.sage : theme.colors.accent;
-  const bubbleSoftBg = isSpeakerB ? theme.colors.sageSoft : theme.colors.accentSoft;
-
-  const avatarLabel =
-    example.speaker_name?.charAt(0).toUpperCase() ?? example.speaker ?? "";
-  const displayName =
-    example.speaker_name ?? (isSpeakerA ? "Speaker A" : isSpeakerB ? "Speaker B" : "");
-
-  // Audio playback via ElevenLabs TTS (cached in Supabase Storage on the backend).
-  const player = useAudioPlayer();
-  const audioUrlRef = useRef<string | null>(null);
-  const [audioBusy, setAudioBusy] = useState<"idle" | "loading" | "playing">("idle");
-
-  useEffect(() => {
-    const sub = player.addListener("playbackStatusUpdate", (s) => {
-      if (!s.playing && audioBusy === "playing") {
-        setAudioBusy("idle");
-      }
-    });
-    return () => sub.remove();
-  }, [player, audioBusy]);
-
-  async function handlePlay() {
-    if (audioBusy === "playing") {
-      player.pause();
-      setAudioBusy("idle");
-      return;
-    }
-    if (audioUrlRef.current) {
-      player.play();
-      setAudioBusy("playing");
-      return;
-    }
-    setAudioBusy("loading");
-    try {
-      const res = await api<{ url: string }>("/api/tts", {
-        method: "POST",
-        body: JSON.stringify({ text: example.target, accent: "en-US" }),
-      });
-      audioUrlRef.current = res.url;
-      player.replace({ uri: res.url });
-      player.play();
-      setAudioBusy("playing");
-    } catch (err) {
-      console.warn("tts failed", err);
-      setAudioBusy("idle");
-    }
-  }
-
-  const bubble = (
-    <View style={{ width: isConversation ? "90%" : "100%" }}>
-      {isConversation && (
-        <View
-          style={[
-            styles.speakerChip,
-            isSpeakerB && { justifyContent: "flex-end" },
-          ]}
-        >
-          {isSpeakerB && (
-            <Text
-              variant="caption"
-              style={{
-                ...FONT.semibold,
-                color: bubbleColor,
-                textTransform: "uppercase",
-                letterSpacing: 0.8,
-                fontSize: 11,
-              }}
-            >
-              {displayName}
-            </Text>
-          )}
-          <View style={[styles.speakerAvatar, { backgroundColor: bubbleColor }]}>
-            <Text
-              variant="caption"
-              style={{ color: "#FFFFFF", ...FONT.bold, fontSize: 11 }}
-            >
-              {avatarLabel}
-            </Text>
-          </View>
-          {isSpeakerA && (
-            <Text
-              variant="caption"
-              style={{
-                ...FONT.semibold,
-                color: bubbleColor,
-                textTransform: "uppercase",
-                letterSpacing: 0.8,
-                fontSize: 11,
-              }}
-            >
-              {displayName}
-            </Text>
-          )}
-        </View>
-      )}
-
-      <View
-        style={[
-          styles.exampleCard,
-          {
-            borderColor: bubbleSoftBg,
-            backgroundColor: theme.colors.background,
-          },
-          isSpeakerA && { borderLeftWidth: 4, borderLeftColor: bubbleColor },
-          isSpeakerB && { borderRightWidth: 4, borderRightColor: bubbleColor },
-        ]}
-      >
-        <View style={{ flex: 1 }}>
-          <Text
-            style={{
-              ...FONT.serifMedium,
-              fontStyle: "italic",
-              fontSize: 20,
-              lineHeight: 26,
-              color: theme.colors.text,
-            }}
-          >
-            {example.target}
-          </Text>
-
-          {hasTranslation && (
-            <Text
-              style={{
-                marginTop: 6,
-                fontSize: 15,
-                lineHeight: 20,
-                color: theme.colors.textSecondary,
-                ...FONT.medium,
-              }}
-            >
-              {translation}
-            </Text>
-          )}
-
-          <Pressable
-            onPress={handlePlay}
-            hitSlop={8}
-            style={({ pressed }) => [
-              styles.audioPlayRow,
-              isSpeakerB && { justifyContent: "flex-end" },
-              { opacity: pressed ? 0.6 : 1 },
-            ]}
-          >
-            <View
-              style={[
-                styles.audioPlayBtn,
-                { backgroundColor: bubbleColor },
-              ]}
-            >
-              {audioBusy === "loading" ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <IconSymbol
-                  name={audioBusy === "playing" ? "pause.fill" : "play.fill"}
-                  size={10}
-                  color="#FFFFFF"
-                />
-              )}
-            </View>
-            <Text
-              variant="caption"
-              color="textSecondary"
-              style={{ fontSize: 11, ...FONT.medium }}
-            >
-              {example.audio_hint ?? "listen"}
-            </Text>
-          </Pressable>
-        </View>
-      </View>
-    </View>
-  );
-
-  if (isConversation) {
-    return (
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: isSpeakerA ? "flex-start" : "flex-end",
-        }}
-      >
-        {bubble}
-      </View>
-    );
-  }
-  return bubble;
-}
-
-// ---------------- MetaChip ----------------
-
-function MetaChip({
-  icon,
-  text,
-  theme,
-  variant = "surface",
-}: {
-  icon: string;
-  text: string;
-  theme: ReturnType<typeof useTheme>;
-  variant?: "surface" | "accent";
-}) {
-  const bg = variant === "accent" ? theme.colors.accent : theme.colors.surface;
-  const fg = variant === "accent" ? "#FFFFFF" : theme.colors.textSecondary;
-  return (
-    <View style={[styles.chip, { backgroundColor: bg }]}>
-      <IconSymbol name={icon as any} size={12} color={fg} />
-      <Text
-        variant="caption"
-        style={{ color: fg, ...FONT.semibold, fontSize: 12 }}
-      >
-        {text}
-      </Text>
-    </View>
-  );
-}
-
 // ---------------- QuizView ----------------
 
 function QuizView({
@@ -1684,57 +1450,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.sm,
     paddingVertical: SPACING.md,
   },
-  audioHintRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    marginTop: SPACING.sm,
-    opacity: 0.55,
-  },
-  audioPlayRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    marginTop: SPACING.sm,
-  },
-  audioPlayBtn: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  exampleWrap: {
-    alignSelf: "stretch",
-  },
-  speakerChip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    marginBottom: 6,
-  },
-  speakerAvatar: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  unitTitle: {
-    marginTop: SPACING.md,
-    fontSize: 34,
-    lineHeight: 40,
-    letterSpacing: -0.5,
-  },
   chipRow: { flexDirection: "row", gap: SPACING.xs },
-  chip: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: RADIUS.pill,
-  },
 
   // Sections
   sectionBlock: {
@@ -1760,21 +1476,6 @@ const styles = StyleSheet.create({
   // Examples
   examplesBlock: {
     marginTop: SPACING.md,
-  },
-  exampleCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: SPACING.md,
-    padding: SPACING.md,
-    borderRadius: RADIUS.lg,
-    borderWidth: 1.5,
-  },
-  playButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
   },
 
   // Sticky bottom CTA
