@@ -57,8 +57,9 @@ export default function VoiceTutorScreen() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Fetch signed URL on mount
+  const userId = session?.user.id;
   useEffect(() => {
-    if (!primary) return;
+    if (!primary || !userId) return;
     let cancelled = false;
     (async () => {
       try {
@@ -67,7 +68,7 @@ export default function VoiceTutorScreen() {
           body: JSON.stringify({
             language: primary.language,
             accent: primary.accent,
-            userId: "self",
+            userId,
             level: primary.level,
           }),
         });
@@ -108,7 +109,7 @@ export default function VoiceTutorScreen() {
       cancelled = true;
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [primary, t]);
+  }, [primary, userId, t]);
 
   async function endSession() {
     if (timerRef.current) clearInterval(timerRef.current);
