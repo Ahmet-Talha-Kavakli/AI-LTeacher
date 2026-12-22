@@ -243,6 +243,7 @@
     "practiceComingSoonTitle": "Coming soon",
     "practiceComingSoonBody": "Drill, reading, and writing players aren't wired up yet. For now, the concept + check quiz get you through the unit.",
     "audioComingSoon": "Audio playback coming soon",
+    "durationMin": "{{min}} min",
     "startQuiz": "Start the check",
     "quizProgress": "Question {{current}} / {{total}}",
     "check": "Check",

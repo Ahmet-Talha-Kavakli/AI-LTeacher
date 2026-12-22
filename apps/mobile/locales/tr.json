@@ -243,6 +243,7 @@
     "practiceComingSoonTitle": "Bu alıştırma yakında",
     "practiceComingSoonBody": "Drill, okuma ve yazma alıştırma oynatıcıları henüz hazır değil. Şimdilik konsept + kontrol quiz ile ilerleyebilirsin.",
     "audioComingSoon": "Ses ile dinleme yakında",
+    "durationMin": "{{min}} dk",
     "startQuiz": "Kontrol testine geç",
     "quizProgress": "Soru {{current}} / {{total}}",
     "check": "Kontrol et",

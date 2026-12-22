@@ -60,7 +60,11 @@ export function ConceptView({
         {/* HERO — chips + centered bilingual title + optional emoji + intro */}
         <View style={styles.hero}>
           <View style={[styles.chipRow, { justifyContent: "center" }]}>
-            <MetaChip icon="clock.fill" text={`${durationMin} dk`} theme={theme} />
+            <MetaChip
+              icon="clock.fill"
+              text={t("unitPlayer.durationMin", { min: durationMin })}
+              theme={theme}
+            />
             <MetaChip
               icon="sparkles"
               text={`${xpReward} XP`}
