@@ -25,158 +25,21 @@ import { CustomEmoji } from "@/components/ui/custom-emoji";
 import { SPACING, RADIUS, TEXT, FONT } from "@/theme";
 import { useTheme } from "@/hooks/use-theme";
 import { api } from "@/lib/api";
-
-// ---------------- Types (block-based v2 + v1 backward-compat) ----------------
-
-type Example = {
-  target: string;
-  translation_i18n?: Record<string, string>;
-  translation_slot: boolean;
-  audio_hint?: string;
-  speaker?: "A" | "B";
-  speaker_name?: string;
-};
-
-// V2 block types
-type ParagraphBlock = { type: "paragraph"; body: string };
-type CalloutBlock = {
-  type: "callout";
-  flavor: "tip" | "warning" | "insight" | "note";
-  title?: string;
-  body: string;
-};
-type PullQuoteBlock = { type: "pull_quote"; body: string; attribution?: string };
-type PairBlock = {
-  type: "pair";
-  formal: { label: string; icon?: string; items: string[] };
-  informal: { label: string; icon?: string; items: string[] };
-};
-type ConceptBlock = ParagraphBlock | CalloutBlock | PullQuoteBlock | PairBlock;
-
-type SectionV2 = {
-  heading_i18n?: Record<string, string>;
-  heading?: string; // legacy fallback
-  icon?: string;
-  blocks: ConceptBlock[];
-};
-type SectionV1 = { heading: string; body: string };
-type Section = SectionV1 | SectionV2;
-
-type RenderedBody = {
-  schema_version?: 1 | 2;
-  hero_emoji?: string;
-  eyebrow?: string;
-  intro: string;
-  key_takeaway?: string; // legacy single-lang
-  key_takeaway_i18n?: Record<string, string>; // bilingual
-  sections: Section[];
-  examples: Example[];
-};
-
-function normalizeSection(s: Section): SectionV2 {
-  if ("blocks" in s) return s;
-  return {
-    heading: s.heading,
-    blocks: [{ type: "paragraph", body: s.body }],
-  };
-}
-
-// Bilingual title helper — returns { target, native } where:
-//   - target is the language being LEARNED (always English in V1) — always big
-//   - native is the learner's source language — always small, above, sage green;
-//     null when source == target or the two strings are identical
-function bilingual(
-  i18n: Record<string, string> | undefined,
-  fallback: string | undefined,
-  sourceLang: string,
-  targetLang: string = "en"
-): { target: string; native: string | null } {
-  if (i18n && i18n[targetLang]) {
-    const target = i18n[targetLang];
-    const native = sourceLang !== targetLang ? (i18n[sourceLang] ?? null) : null;
-    const cleanNative = native && native.trim() !== target.trim() ? native : null;
-    return { target, native: cleanNative };
-  }
-  if (fallback) return { target: fallback, native: null };
-  return { target: "", native: null };
-}
-
-type UnitPayload = {
-  unit: {
-    id: string;
-    title_i18n: Record<string, string>;
-    concept_topic: string;
-    estimated_duration_min: number;
-    xp_reward: number;
-    language: string;
-  };
-  variant: {
-    id: string;
-    variant_type: "sprint" | "standard" | "mastery";
-    concept_duration_min: number;
-    example_count: number;
-  };
-  rendered_body: RenderedBody;
-  cache_hit: boolean;
-  quiz_available: boolean;
-  practice_item_count: number;
-};
-
-type QuizChoice = { target: string; i18n: Record<string, string> };
-type QuizQuestion = {
-  id: string;
-  question_i18n: Record<string, string>;
-  choices: QuizChoice[];
-  correct_index: number;
-  explanation_i18n: Record<string, string>;
-  order_index: number;
-  difficulty: "easy" | "medium" | "hard";
-};
-
-type PracticeItem = {
-  id: string;
-  item_type: "drill" | "conversation_role" | "reading_task" | "writing_task" | "listening";
-  payload: Record<string, unknown>;
-  required_tier: "free" | "plus" | "pro";
-  is_unlocked: boolean;
-  order_index: number;
-};
-
-type QuizCompletePayload = {
-  passed: boolean;
-  score: number;
-  xp_awarded: number;
-  next_unit_id: string | null;
-  streak?: {
-    before: number;
-    after: number;
-    changed: boolean;
-    is_new_record: boolean;
-  };
-};
-
-type Phase = "concept" | "quiz" | "practice" | "complete";
-
-function localized(i18n: Record<string, string>, lang: string): string {
-  return i18n[lang] ?? i18n["en"] ?? Object.values(i18n)[0] ?? "";
-}
-
-// Icons chosen for section headings by keyword. Falls back to sparkles.
-function iconForSection(heading: string): string {
-  const h = heading.toLowerCase();
-  if (/greet|hello|hi/.test(h)) return "hand.wave.fill";
-  if (/name|introduc|myself/.test(h)) return "person.text.rectangle.fill";
-  if (/formal|polite/.test(h)) return "text.bubble.fill";
-  if (/informal|casual|street/.test(h)) return "bubble.left.and.bubble.right.fill";
-  if (/weather|weekend/.test(h)) return "cloud.sun.fill";
-  if (/wrap|end|close|goodbye|bye/.test(h)) return "hand.thumbsup.fill";
-  if (/feel|emot/.test(h)) return "heart.fill";
-  if (/plan|arrang/.test(h)) return "calendar";
-  if (/cafe|order|food/.test(h)) return "cup.and.saucer.fill";
-  if (/travel|hotel|direct/.test(h)) return "airplane";
-  if (/apolog|cancel|sorry/.test(h)) return "hand.raised.fill";
-  return "sparkles";
-}
+import type {
+  Example,
+  ConceptBlock,
+  CalloutBlock,
+  PullQuoteBlock,
+  PairBlock,
+  RenderedBody,
+  UnitPayload,
+  QuizChoice,
+  QuizQuestion,
+  PracticeItem,
+  QuizCompletePayload,
+  Phase,
+} from "@/components/unit/types";
+import { normalizeSection, bilingual, localized, iconForSection } from "@/components/unit/helpers";
 
 // ---------------- Screen ----------------
 
