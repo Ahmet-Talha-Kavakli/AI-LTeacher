@@ -101,7 +101,7 @@ Both check happen at the start of `/api/tutor/chat`: cooldown first (cheap DB re
 
 ## RevenueCat integration (planned)
 
-`react-native-purchases` is installed but not wired. The flow when ready:
+`react-native-purchases` is not installed yet — it was removed on 2026-12-22 because its pinned RevenueCat pod did not compile under Xcode 26 and nothing imported it. Install the then-current SDK when wiring this flow:
 
 1. User opens `Profil → Abonelik` → RevenueCat paywall
 2. On purchase, RevenueCat webhook updates `profiles.subscription_tier`
