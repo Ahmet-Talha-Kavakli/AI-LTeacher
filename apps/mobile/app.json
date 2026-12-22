@@ -56,7 +56,8 @@
       "expo-apple-authentication",
       "react-native-bottom-tabs",
       "@livekit/react-native-expo-plugin",
-      "@config-plugins/react-native-webrtc"
+      "@config-plugins/react-native-webrtc",
+      "./plugins/with-ios-pod-deployment-target"
     ],
     "experiments": {
       "typedRoutes": true,
