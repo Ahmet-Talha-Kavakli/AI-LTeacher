@@ -45,7 +45,7 @@ export const VoiceSessionTokenRequest = z.object({
 export type VoiceSessionTokenRequest = z.infer<typeof VoiceSessionTokenRequest>;
 
 export const VoiceSessionTokenResponse = z.object({
-  signedUrl: z.string().url(),
+  conversationToken: z.string().min(1),
   expiresAt: z.string(),
   agentId: z.string(),
 });

@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { VoiceSessionTokenRequest, type VoiceSessionTokenResponse, QUOTAS } from "@ailt/shared";
 import { requireUser } from "@/lib/auth";
 import { checkLimit } from "@/lib/rate-limit";
-import { AGENT_IDS, getSignedConversationUrl } from "@/lib/elevenlabs";
+import { AGENT_IDS, getConversationToken } from "@/lib/elevenlabs";
 import { getQuotaStatus, quotaExceededResponse } from "@/lib/quota";
 
 export const runtime = "nodejs";
@@ -40,10 +40,10 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const signedUrl = await getSignedConversationUrl(agentId);
+    const conversationToken = await getConversationToken(agentId);
     const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
     const payload: VoiceSessionTokenResponse & { remainingSeconds: number } = {
-      signedUrl,
+      conversationToken,
       expiresAt,
       agentId,
       remainingSeconds: remaining,
