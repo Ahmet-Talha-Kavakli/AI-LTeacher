@@ -159,10 +159,6 @@
     "signOut": "Çıkış Yap (sıfırdan başla)",
     "signOutFailedTitle": "Çıkış başarısız"
   },
-  "lesson": {
-    "titleHash": "Ders #{{id}}",
-    "stubBody": "Bu ekran yakında interaktif egzersizler, telaffuz puanlama ve XP ödülleriyle dolacak."
-  },
   "voiceTutor": {
     "title": "AI Öğretmen",
     "stubBody": "ElevenLabs Conversational AI bağlantısı yakında.\nPixar tarzı 3D avatar Meshy'den gelecek.",

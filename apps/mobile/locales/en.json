@@ -159,10 +159,6 @@
     "signOut": "Sign out (start over)",
     "signOutFailedTitle": "Sign-out failed"
   },
-  "lesson": {
-    "titleHash": "Lesson #{{id}}",
-    "stubBody": "This screen will soon be filled with interactive exercises, pronunciation scoring, and XP rewards."
-  },
   "voiceTutor": {
     "title": "AI Tutor",
     "stubBody": "ElevenLabs Conversational AI is coming soon.\nA Pixar-style 3D avatar from Meshy is on the way.",
