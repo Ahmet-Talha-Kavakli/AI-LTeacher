@@ -12,6 +12,7 @@ import { useAppFonts } from "@/lib/fonts";
 import { initI18n, getDeviceLanguage } from "@/lib/i18n";
 import { useLocaleStore } from "@/state/locale";
 import { COLORS } from "@ailt/shared";
+import { DevMenu } from "@/components/dev/dev-menu";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -63,6 +64,7 @@ export default function RootLayout() {
             <Stack.Screen name="practice/drill" options={{ presentation: "fullScreenModal" }} />
           </Stack>
           <StatusBar style={isDark ? "light" : "dark"} />
+          {__DEV__ ? <DevMenu /> : null}
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
